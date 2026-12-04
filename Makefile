@@ -1,43 +1,31 @@
-CC      := gcc
-TARGET  := PongGameDemo
-BUILD   := build
-CLOUDY  := .
-# Set "CLOUDY := ." to CLOUDY := Cloudy" once game is made
+CC       := gcc
+TARGET   := cloudy
+BUILD    := build
 
-SRCS := $(wildcard *.c) $(wildcard $(CLOUDY)/*/*.c)
-OBJS := $(SRCS:%.c=$(BUILD)/%.o)
+CFLAGS   := -std=c99 -Wall -Wextra -Wfloat-equal -Wundef -Wshadow -Wpointer-arith \
+            -Wcast-align -Wstrict-prototypes -Wstrict-overflow=4 -Wwrite-strings \
+            -Waggregate-return -Wcast-qual -Wswitch-default -Wswitch-enum \
+            -Wconversion -Wunreachable-code \
+            -I. -Iinclude -I/usr/include/SDL2 -D_GNU_SOURCE=1 -D_REENTRANT \
+            -g -fsanitize=address -fsanitize=undefined
+LIBFLAGS := -L/usr/lib -lSDL2 -lSDL2_ttf -fsanitize=address -fsanitize=undefined
 
-CFLAGS  := -std=c99 -Wall -Wextra -Wpedantic -MMD -MP -I. -I$(CLOUDY) \
-           -I/usr/local/include/SDL2 -D_GNU_SOURCE=1 -D_REENTRANT
-LDFLAGS := -L/usr/local/lib
-LDLIBS  := -lSDL2 -lfreetype -lm
+SRCS     := $(wildcard *.c) $(wildcard Cloudy/*/*.c)
+OBJS     := $(SRCS:%.c=$(BUILD)/%.o)
+DEPS     := $(OBJS:.o=.d)
 
-# Debug (default): symbols + sanitizers. Release: optimised + static.
-ifeq ($(MODE),release)
-    CFLAGS  += -O2
-    LDFLAGS += -static
-else
-    SAN     := -g -fsanitize=address,undefined
-    CFLAGS  += $(SAN)
-    LDFLAGS += $(SAN)
-endif
-
-.PHONY: all release clean
+.PHONY: all clean
 
 all: $(TARGET)
 
-release:
-	$(MAKE) clean
-	$(MAKE) MODE=release
-
 $(TARGET): $(OBJS)
-	$(CC) $^ -o $@ $(LDFLAGS) $(LDLIBS)
+	$(CC) $(OBJS) -o $@ $(LIBFLAGS)
 
 $(BUILD)/%.o: %.c
-	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
 clean:
 	rm -rf $(BUILD) $(TARGET)
 
--include $(OBJS:.o=.d)
+-include $(DEPS)

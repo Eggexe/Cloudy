@@ -10,7 +10,7 @@ CFLAGS   := -std=c99 -Wall -Wextra -Wfloat-equal -Wundef -Wshadow -Wpointer-arit
             -g -fsanitize=address -fsanitize=undefined
 LIBFLAGS := -L/usr/lib -lSDL2 -fsanitize=address -fsanitize=undefined
 
-SRCS     := $(wildcard *.c) $(wildcard Cloudy/*/*.c)
+SRCS     := $(wildcard *.c) $(wildcard include/*/*.c)
 OBJS     := $(SRCS:%.c=$(BUILD)/%.o)
 DEPS     := $(OBJS:.o=.d)
 

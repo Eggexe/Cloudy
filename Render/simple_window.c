@@ -36,7 +36,6 @@ CDY_Simple_Window *CDY_SimpleWindowCreate(const char *title, int width, int heig
 
 
 void CDY_SimpleWindowDestroy(CDY_Simple_Window *window) {
-    TTF_Quit();
     SDL_DestroyRenderer(window->renderer);
     SDL_DestroyWindow(window->sdl_window);
     free(window);

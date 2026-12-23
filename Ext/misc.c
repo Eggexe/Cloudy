@@ -1,13 +1,14 @@
 #include "misc.h"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_timer.h>
+#include <SDL2/SDL_ttf.h>
 
 void CDY_Pause(float time) {
     SDL_Delay(time);
 }
 
-
 void CDY_Close() {
+    TTF_Quit();
     SDL_Quit();
 }
 

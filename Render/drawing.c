@@ -17,7 +17,7 @@ void CDY_WipeRenderer(CDY_Simple_Window *window) {
     SDL_RenderClear(window->renderer);
 }
 
-int CDY_DrawEntity(CDY_Simple_Window *window, CDY_Entity *entity) {
+void CDY_DrawEntity(CDY_Simple_Window *window, CDY_Entity *entity) {
     SDL_Rect rect;
     rect.x = (int)entity->posX;
     rect.y = (int)entity->posY;

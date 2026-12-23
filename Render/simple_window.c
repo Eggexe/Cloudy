@@ -1,5 +1,6 @@
 #include "simple_window.h"
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_events.h>
 #include <SDL2/SDL_render.h>
 #include <SDL2/SDL_ttf.h>
 #include <SDL2/SDL_video.h>
@@ -18,12 +19,15 @@ CDY_Simple_Window *CDY_SimpleWindowCreate(const char *title, int width, int heig
     SDL_Window *window = SDL_CreateWindow(title, 250, 250, width, height, 0);
     if (window == NULL) {
         printf("Window load error %s\n", SDL_GetError());
+        SDL_Quit();
         return NULL;
     }
 
     SDL_Renderer *renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
     if (renderer == NULL) {
         printf("Renderer load error %s\n", SDL_GetError());
+        SDL_Quit();
+        SDL_DestroyWindow(window);
         return NULL;
     }
 

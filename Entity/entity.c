@@ -43,6 +43,7 @@ int CDY_EntityDestroy(CDY_EntityManager *manager, int search_id){
             entity->awake = 0;
             return 1; // func success
         }
-    return 0;
     }
+
+    return 0;
 }
